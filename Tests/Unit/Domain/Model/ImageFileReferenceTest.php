@@ -26,6 +26,17 @@ use TYPO3\CMS\Core\Resource\FileReference;
  */
 final class ImageFileReferenceTest extends TestCase
 {
+    #[Test]
+    public function extbaseCanHydrateMappedFields(): void
+    {
+        $subject = new ImageFileReference();
+
+        foreach (['title', 'description', 'tablenames'] as $field) {
+            self::assertTrue($subject->_setProperty($field, 'example'));
+            self::assertSame('example', $subject->_getProperty($field));
+        }
+    }
+
     /**
      * @return array<string, array{0: string, 1: string}>
      */
