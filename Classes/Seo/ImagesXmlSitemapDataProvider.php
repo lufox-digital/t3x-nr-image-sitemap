@@ -104,16 +104,20 @@ final class ImagesXmlSitemapDataProvider extends AbstractXmlSitemapDataProvider
         }
 
         $excludedDoktypesConfig = $this->getConfigurationValue('excludedDoktypes');
-        $excludedDoktypes       = $excludedDoktypesConfig !== ''
-            ? GeneralUtility::intExplode(',', $excludedDoktypesConfig)
-            : [];
+        if ($excludedDoktypesConfig !== '') {
+            $excludedDoktypes = GeneralUtility::intExplode(',', $excludedDoktypesConfig);
+        } else {
+            $excludedDoktypes = [];
+        }
 
         $additionalWhere = $this->getConfigurationValue('additionalWhere');
 
         $rootPageConfig = $this->getConfigurationValue('rootPage');
-        $rootPageId     = $rootPageConfig !== ''
-            ? (int) $rootPageConfig
-            : $this->getRootPageIdOfSite();
+        if ($rootPageConfig !== '') {
+            $rootPageId = (int) $rootPageConfig;
+        } else {
+            $rootPageId = $this->getRootPageIdOfSite();
+        }
 
         $treeListArray = $this->filterByRootLineAccess(
             $this->pageRepository->getPageIdsRecursive([$rootPageId], 99),
@@ -262,10 +266,12 @@ final class ImagesXmlSitemapDataProvider extends AbstractXmlSitemapDataProvider
                 return false;
             }
 
-            $uid     = $page['uid'] ?? 0;
-            $granted = is_numeric($uid) && (int) $uid === $pageId
-                ? $voter->accessGranted('pages', $page, $context)
-                : $voter->accessGrantedForPageInRootLine($page, $context);
+            $uid = $page['uid'] ?? 0;
+            if (is_numeric($uid) && (int) $uid === $pageId) {
+                $granted = $voter->accessGranted('pages', $page, $context);
+            } else {
+                $granted = $voter->accessGrantedForPageInRootLine($page, $context);
+            }
 
             if (!$granted) {
                 return false;

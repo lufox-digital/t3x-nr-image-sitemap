@@ -271,6 +271,10 @@ final class ImageFileReferenceRepository extends Repository
             return 0;
         }
 
-        return is_int($languageUid) ? $languageUid : 0;
+        if (is_int($languageUid)) {
+            return $languageUid;
+        }
+
+        return 0;
     }
 }

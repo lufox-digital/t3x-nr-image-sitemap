@@ -1,0 +1,1 @@
+- Keep mapped image fields accessible to Extbase and adapt the sitemap code to PHPStan rules 2.20.
