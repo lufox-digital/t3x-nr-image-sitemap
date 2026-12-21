@@ -45,9 +45,10 @@ parameters:
         -
             identifier: ergebnis.noConstructorParameterWithDefaultValue
             path: ../Classes/Seo/ImagesXmlSitemapDataProvider.php
+        # Extbase hydrates these mapped fields from AbstractDomainObject's scope.
+        # Private visibility would break _setProperty() in the parent class.
         -
-            identifier: ergebnis.noParameterWithNullableTypeDeclaration
-            path: ../Classes/Seo/ImagesXmlSitemapDataProvider.php
-        -
-            identifier: ergebnis.noParameterWithNullDefaultValue
-            path: ../Classes/Seo/ImagesXmlSitemapDataProvider.php
+            identifier: ergebnis.privateInFinalClass
+            message: '#^Property Netresearch\\NrImageSitemap\\Domain\\Model\\ImageFileReference::\$(title|description|tablenames) is protected,#'
+            path: ../Classes/Domain/Model/ImageFileReference.php
+            count: 3

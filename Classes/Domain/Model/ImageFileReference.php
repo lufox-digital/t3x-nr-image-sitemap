@@ -36,13 +36,13 @@ final class ImageFileReference extends FileReference
      * Absolute URL of the frontend site root, for example `https://example.org/sub/`;
      * not persisted, set by the sitemap data provider from the current request.
      */
-    protected string $siteUrl = '';
+    private string $siteUrl = '';
 
     /**
      * Scheme and host of the current request, for example `https://example.org`;
      * not persisted, set by the sitemap data provider.
      */
-    protected string $requestHost = '';
+    private string $requestHost = '';
 
     public function getTitle(): string
     {
@@ -53,7 +53,11 @@ final class ImageFileReference extends FileReference
         if ($this->getOriginalResource()->hasProperty('title')) {
             $title = $this->getOriginalResource()->getProperty('title');
 
-            return is_scalar($title) ? (string) $title : '';
+            if (is_scalar($title)) {
+                return (string) $title;
+            }
+
+            return '';
         }
 
         return '';
@@ -68,7 +72,11 @@ final class ImageFileReference extends FileReference
         if ($this->getOriginalResource()->hasProperty('description')) {
             $description = $this->getOriginalResource()->getProperty('description');
 
-            return is_scalar($description) ? (string) $description : '';
+            if (is_scalar($description)) {
+                return (string) $description;
+            }
+
+            return '';
         }
 
         return '';
@@ -124,7 +132,11 @@ final class ImageFileReference extends FileReference
         if (str_starts_with($publicUrl, '//')) {
             $scheme = parse_url($this->requestHost, PHP_URL_SCHEME);
 
-            return (is_string($scheme) && $scheme !== '' ? $scheme : 'https') . ':' . $publicUrl;
+            if (!is_string($scheme) || $scheme === '') {
+                $scheme = 'https';
+            }
+
+            return $scheme . ':' . $publicUrl;
         }
 
         if (str_starts_with($publicUrl, '/')) {
