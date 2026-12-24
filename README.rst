@@ -87,3 +87,10 @@ Security
 The image sitemap is public. `docs/SECURITY-ASSURANCE.md <docs/SECURITY-ASSURANCE.md>`_ describes which
 records and files it lists, how its output is escaped, which configuration the extension trusts, and what
 users can and cannot expect. Report vulnerabilities as described in `SECURITY.md <SECURITY.md>`_.
+
+Lufox icon and trademarks
+=========================
+
+The Lufox icon at ``Resources/Public/Icons/Extension.svg`` is distributed under the license of the
+extension, AGPL-3.0-or-later. Lufox and its logo are trademarks of Lufox Digital GmbH; the license grants
+no trademark rights.
