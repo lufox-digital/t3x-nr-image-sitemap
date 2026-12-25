@@ -15,6 +15,7 @@ Every workflow here is a thin caller of a central reusable in `lufox-digital/.gi
 |------|---------|
 | `ci.yml` | Test matrix (PHP 8.2-8.6 × TYPO3 ^13.4/^14.3, pins `typo3/cms-core` + `typo3/cms-seo` per leg) via `typo3-ci-workflows/ci.yml` — intentional-drift, customize here |
 | `checks.yml` | Security/quality jobs + `All security checks` gate — byte-identical to the org template, drift-enforced, DO NOT edit locally |
+| `pr-quality.yml` | PR size check + auto-approval; also runs when a draft is marked ready for review |
 | `check-template-drift.yml` | Fails CI when drift-governed files diverge from `lufox-digital/.github/templates/typo3-extension/` |
 | `release.yml` | Tag-triggered GitHub release + TER publish; tags have NO `v` prefix (e.g. `14.0.0`) — intentional-drift |
 | `auto-merge-deps.yml` | Auto-merge for Dependabot/Renovate PRs (`pull_request_target`, no head checkout) |
